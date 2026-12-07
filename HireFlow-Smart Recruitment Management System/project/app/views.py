@@ -111,3 +111,11 @@ def create_job(request):
 
     return render(request, 'employer/job_form.html', {'form': form})
 
+@login_required
+def job_list(request):
+    if request.user.userprofile.role != 'candidate':
+        return redirect('login')
+
+    jobs = Job.objects.filter(is_active=True).order_by('-created_at')
+
+    return render(request, 'candidate/job_list.html', {'jobs': jobs})
