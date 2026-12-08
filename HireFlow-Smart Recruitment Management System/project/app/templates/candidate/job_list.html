@@ -6,7 +6,9 @@
         <p>Company: {{ job.company.name }}</p>
         <p>Location: {{ job.location }}</p>
         <p>Job Type: {{ job.get_job_type_display }}</p>
-        <a href="#">View Details</a>
+        <a href="{% url 'job_detail' job.id %}">
+    View Details
+</a>
     </div>
     <hr>
 {% empty %}

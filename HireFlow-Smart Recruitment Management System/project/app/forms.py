@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from .models import UserProfile,Company,Job
+from .models import UserProfile,Company,Job,Application
 from django.contrib.auth.forms import AuthenticationForm
 
 
@@ -45,3 +45,13 @@ class JobForm(forms.ModelForm):
             'salary_max',
             'deadline',
         ]
+        widgets = {
+            'deadline': forms.DateInput(attrs={
+                'type': 'date'
+            })
+        }
+
+class ApplicationForm(forms.ModelForm):
+    class Meta:
+        model = Application
+        fields = ['resume', 'cover_letter']

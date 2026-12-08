@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}CD Page{% endblock %}
+{% block content %}
+<h2>
+    {% if edit_mode %}
+        Edit Job
+    {% else %}
+        Create a Job
+    {% endif %}
+</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">
+        {% if edit_mode %}
+            Update Job
+        {% else %}
+            Post Job
+        {% endif %}
+    </button>
+</form>
+
+<a href="{% url 'employer_dashboard' %}">Back to Dashboard</a>
+
+{% endblock %}

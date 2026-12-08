@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}CD Page{% endblock %}
+{% block content %}
+
+<h1>{{ job.title }}</h1>
+
+<h3>{{ job.company.name }}</h3>
+
+<p><strong>Location:</strong> {{ job.location }}</p>
+
+<p><strong>Job Type:</strong> {{ job.get_job_type_display }}</p>
+
+<p><strong>Salary:</strong>
+    {{ job.salary_min|default:"Not specified" }} -
+    {{ job.salary_max|default:"Not specified" }}
+</p>
+
+<p><strong>Deadline:</strong> {{ job.deadline }}</p>
+
+<hr>
+
+<h3>Job Description</h3>
+<p>{{ job.description|linebreaks }}</p>
+
+<h3>Requirements</h3>
+<p>{{ job.requirements|linebreaks }}</p>
+
+<hr>
+
+{% if application_exists %}
+    <p>You have already applied for this job.</p>
+{% else %}
+    <a href="{% url 'apply_job' job.id %}">Apply Now</a>
+{% endif %}
+
+<a href="{% url 'job_list' %}">Back to Jobs</a>
+{% endblock %}

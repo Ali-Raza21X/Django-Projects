@@ -1,0 +1,27 @@
+
+<h1>Manage Jobs</h1>
+
+{% for job in jobs %}
+    <div>
+        <h3>{{ job.title }}</h3>
+
+        <p>Location: {{ job.location }}</p>
+        <p>Job Type: {{ job.get_job_type_display }}</p>
+        <p>Deadline: {{ job.deadline }}</p>
+
+        <p>
+            Status:
+            {% if job.is_active %}
+                Active
+            {% else %}
+                Inactive
+            {% endif %}
+        </p>
+    </div>
+
+    <hr>
+<a href="{% url 'edit_job' job.id %}">Edit Job</a>
+<a href="{% url 'delete_job' job.id %}">Delete Job</a>
+{% empty %}
+    <p>You havenot posted any jobs yet.</p>
+{% endfor %}
