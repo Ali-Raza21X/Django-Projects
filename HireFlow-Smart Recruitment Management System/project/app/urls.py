@@ -23,4 +23,6 @@ urlpatterns = [
     path('employer/applications/<int:id>/status/', views.update_application_status,name='update_application_status'),
     path('employer/applications/<int:id>/schedule-interview/',views.schedule_interview,name='schedule_interview'),
     path('candidate/interviews/',views.candidate_interviews,name='candidate_interviews'),
+    path('candidate/my-applications/',views.my_applications,name='my_applications'),
+    
 ]

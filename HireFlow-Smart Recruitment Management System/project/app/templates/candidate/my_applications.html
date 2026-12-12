@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}
+<title>MY Application</title>
+{% endblock %}
+{% block content %}
+<h1>My Applications</h1>
+
+{% for application in applications %}
+    <div>
+        <h3>{{ application.job.title }}</h3>
+        <p>Company: {{ application.job.company.name }}</p>
+        <p>Applied: {{ application.applied_at|date:"d M Y" }}</p>
+        <p>Status: {{ application.get_status_display }}</p>
+
+        {% if application.resume %}
+            <a href="{{ application.resume.url }}" target="_blank">
+                View Resume
+            </a>
+        {% endif %}
+    </div>
+    <hr>
+{% empty %}
+    <p>You haven't applied for any jobs yet.</p>
+{% endfor %}
+{% endblock %}

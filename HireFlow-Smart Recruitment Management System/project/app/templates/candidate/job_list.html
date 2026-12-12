@@ -1,5 +1,35 @@
 <h2>Available Jobs</h2>
+<form method="GET">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search job title..."
+        value="{{ search }}"
+    >
 
+    <select name="job_type">
+        <option value="">All Job Types</option>
+
+        {% for value, label in job_types %}
+            <option value="{{ value }}"
+                {% if selected_type == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <input
+        type="text"
+        name="location"
+        placeholder="Location..."
+        value="{{ location }}"
+    >
+
+    <button type="submit">Search</button>
+    <a href="{% url 'job_list' %}">Clear</a>
+</form>
+
+<hr>
 {% for job in jobs %}
     <div>
         <h3>{{ job.title }}</h3>

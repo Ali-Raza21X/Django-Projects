@@ -10,7 +10,22 @@
 <h2>{{ job.title }}</h2>
 
 <hr>
+<form method="GET">
+    <select name="status">
+        <option value="">All Applicants</option>
 
+        {% for value, label in status_choices %}
+            <option value="{{ value }}"
+                {% if selected_status == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Filter</button>
+    <a href="{% url 'job_applicants' job.id %}">Clear</a>
+</form>
+<hr>
 {% for application in applications %}
 
     <h3>{{ application.candidate.user.username }}</h3>

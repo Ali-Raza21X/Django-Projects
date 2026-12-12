@@ -7,4 +7,25 @@
 <a href="{% url 'create_job' %}">Create Job</a>
 <a href="{% url 'manage_jobs' %}">Manage Jobs</a>
 <a href="{% url 'logout' %}">Logout</a>
+<h2>Dashboard Overview</h2>
+
+<div>
+    <h3>Total Jobs</h3>
+    <p>{{ total_jobs }}</p>
+</div>
+
+<div>
+    <h3>Active Jobs</h3>
+    <p>{{ active_jobs }}</p>
+</div>
+
+<div>
+    <h3>Total Applications</h3>
+    <p>{{ total_applications }}</p>
+</div>
+
+<div>
+    <h3>Shortlisted Candidates</h3>
+    <p>{{ shortlisted }}</p>
+</div>
 {% endblock %}
