@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}
+<title>Interview</title>
+{% endblock %}
+{% block content %}
+
+<h2>Schedule Interview</h2>
+
+<h3>Candidate: {{ application.candidate.user.username }}</h3>
+<h3>Job: {{ application.job.title }}</h3>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Schedule Interview</button>
+</form>
+
+<a href="{% url 'job_applicants' application.job.id %}">
+    Back to Applicants
+</a>
+
+{% endblock %}

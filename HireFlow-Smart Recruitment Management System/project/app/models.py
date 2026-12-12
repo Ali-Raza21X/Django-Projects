@@ -101,6 +101,9 @@ class Application(models.Model):
                 name='unique_candidate_job_application'
             )
         ]
+    @property
+    def status_choices(self):
+            return self.APPLICANT_STATUS
 
     def __str__(self):
         return f"{self.candidate.user.username} - {self.job.title}"

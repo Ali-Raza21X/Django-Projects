@@ -22,6 +22,7 @@
     <hr>
 <a href="{% url 'edit_job' job.id %}">Edit Job</a>
 <a href="{% url 'delete_job' job.id %}">Delete Job</a>
+<a href="{% url 'job_applicants' job.id %}">View Applicants</a>
 {% empty %}
     <p>You havenot posted any jobs yet.</p>
 {% endfor %}

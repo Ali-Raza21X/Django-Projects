@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}
+<title>JOb APPlication page</title>{% endblock %}
+{% block content %}
+
+<h1>Applicants for {{ job.title }}</h1>
+
+<hr>
+
+{% for application in applications %}
+
+    <div>
+        <h3>{{ application.candidate.user.username }}</h3>
+
+        <p>Email: {{ application.candidate.user.email }}</p>
+
+        <p>Applied: {{ application.applied_at }}</p>
+
+        <p>
+            Current Status:
+            <strong>{{ application.get_status_display }}</strong>
+        </p>
+
+        <a href="{{ application.resume.url }}" target="_blank">
+            View Resume
+        </a>
+
+        <form method="POST"
+              action="{% url 'update_application_status' application.id %}">
+            {% csrf_token %}
+
+            <select name="status">
+                {% for value, label in application.status_choices %}
+                    <option value="{{ value }}"
+                        {% if application.status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Update Status</button>
+        </form>
+    </div>
+
+    <hr>
+
+{% empty %}
+    <p>No applicants have applied for this job yet.</p>
+{% endfor %}
+
+<a href="{% url 'manage_jobs' %}">Back to Manage Jobs</a>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<title>Inter Page</title>
+{% endblock %}
+{% block content %}
+
+<h1>My Interviews</h1>
+
+{% for interview in interviews %}
+
+    <h3>{{ interview.application.job.title }}</h3>
+
+    <p>Company: {{ interview.application.job.company.name }}</p>
+
+    <p>Date: {{ interview.interview_date }}</p>
+
+    <p>Type: {{ interview.get_interview_type_display }}</p>
+
+    {% if interview.meeting_link %}
+        <a href="{{ interview.meeting_link }}" target="_blank">
+            Join Meeting
+        </a>
+    {% endif %}
+
+    {% if interview.location %}
+        <p>Location: {{ interview.location }}</p>
+    {% endif %}
+
+    <p>Notes: {{ interview.notes }}</p>
+
+    <hr>
+
+{% empty %}
+    <p>You have no scheduled interviews.</p>
+{% endfor %}
+
+{% endblock %}

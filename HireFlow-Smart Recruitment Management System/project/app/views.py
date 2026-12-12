@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect,get_object_or_404
-from .models import UserProfile,Company,Application,Job
-from .forms import RegisterForm,LoginForm,CompanyForm,JobForm,ApplicationForm
+from .models import UserProfile,Company,Application,Job,Interview
+from .forms import RegisterForm,LoginForm,CompanyForm,JobForm,ApplicationForm,InterviewForm
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth import login as auth_login
@@ -247,5 +247,103 @@ def delete_job(request, id):
 
     return render(request, 'employer/delete_job.html', {
         'job': job
+    })
+
+
+@login_required
+def update_application_status(request, id):
+    if request.user.userprofile.role != 'employer':
+        return redirect('login')
+
+    application = get_object_or_404(
+        Application,
+        id=id,
+        job__company__employer=request.user.userprofile
+    )
+
+    if request.method == 'POST':
+        new_status = request.POST.get('status')
+
+        valid_statuses = dict(Application.APPLICANT_STATUS)
+
+        if new_status in valid_statuses:
+            application.status = new_status
+            application.save()
+            messages.success(request, 'Application status updated!')
+        else:
+            messages.error(request, 'Invalid application status.')
+
+    return redirect('job_applicants', id=application.job.id)
+
+
+@login_required
+def job_applicants(request, id):
+    if request.user.userprofile.role != 'employer':
+        return redirect('login')
+
+    job = get_object_or_404(
+        Job,
+        id=id,
+        company__employer=request.user.userprofile
+    )
+
+    applications = Application.objects.filter(
+        job=job
+    ).select_related(
+        'candidate__user'
+    ).order_by('-applied_at')
+
+    return render(request, 'employer/job_applicants.html', {
+        'job': job,
+        'applications': applications
+    })
+
+@login_required
+def schedule_interview(request, id):
+
+    if request.user.userprofile.role != 'employer':
+        return redirect('login')
+
+    application = get_object_or_404(
+        Application,
+        id=id,
+        job__company__employer=request.user.userprofile
+    )
+
+    if request.method == 'POST':
+        form = InterviewForm(request.POST)
+
+        if form.is_valid():
+            interview = form.save(commit=False)
+            interview.application = application
+            interview.save()
+
+            application.status = 'interview'
+            application.save()
+
+            messages.success(request, 'Interview scheduled successfully!')
+            return redirect('job_applicants', id=application.job.id)
+    else:
+        form = InterviewForm()
+
+    return render(request, 'employer/schedule_interview.html', {
+        'form': form,
+        'application': application
+    })
+
+@login_required
+def candidate_interviews(request):
+    if request.user.userprofile.role != 'candidate':
+        return redirect('login')
+
+    interviews = Interview.objects.filter(
+        application__candidate=request.user.userprofile
+    ).select_related(
+        'application__job',
+        'application__job__company'
+    ).order_by('interview_date')
+
+    return render(request, 'candidate/interviews.html', {
+        'interviews': interviews
     })
 

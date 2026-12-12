@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from .models import UserProfile,Company,Job,Application
+from .models import UserProfile,Company,Job,Application,Interview
 from django.contrib.auth.forms import AuthenticationForm
 
 
@@ -52,6 +52,25 @@ class JobForm(forms.ModelForm):
         }
 
 class ApplicationForm(forms.ModelForm):
+
     class Meta:
         model = Application
         fields = ['resume', 'cover_letter']
+
+
+class InterviewForm(forms.ModelForm):
+    class Meta:
+        model = Interview
+        fields = [
+            'interview_date',
+            'interview_type',
+            'meeting_link',
+            'location',
+            'notes',
+        ]
+
+        widgets = {
+            'interview_date': forms.DateTimeInput(
+                attrs={'type': 'datetime-local'}
+            ),
+        }
