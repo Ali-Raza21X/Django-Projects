@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from .models import UserProfile,Company,Application,Job,Interview
-from .forms import RegisterForm,LoginForm,CompanyForm,JobForm,ApplicationForm,InterviewForm
+from .forms import RegisterForm,LoginForm,CompanyForm,JobForm,ApplicationForm,InterviewForm,UserUpdateForm,ProfileUpdateForm
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth import login as auth_login
@@ -453,3 +453,115 @@ def my_applications(request):
         'applications': applications
     })
 
+
+@login_required
+def my_profile(request):
+    profile = request.user.userprofile
+
+    return render(request, 'profile/my_profile.html', {
+        'profile': profile
+    })
+
+
+@login_required
+def edit_profile(request):
+    profile = request.user.userprofile
+
+    if request.method == 'POST':
+        user_form = UserUpdateForm(request.POST, instance=request.user)
+        profile_form = ProfileUpdateForm(
+            request.POST,
+            request.FILES,
+            instance=profile
+        )
+
+        if user_form.is_valid() and profile_form.is_valid():
+            user_form.save()
+            profile_form.save()
+            messages.success(request, 'Your profile has been updated.')
+            return redirect('my_profile')
+
+    else:
+        user_form = UserUpdateForm(instance=request.user)
+        profile_form = ProfileUpdateForm(instance=profile)
+
+    return render(request, 'profile/edit_profile.html', {
+        'user_form': user_form,
+        'profile_form': profile_form,
+        'profile': profile
+    })
+
+
+@login_required
+def company_profile(request):
+    profile = request.user.userprofile
+
+    if profile.role != 'employer':
+        messages.error(request, 'Access denied.')
+        return redirect('home')
+
+    try:
+        company = Company.objects.get(employer=profile)
+    except Company.DoesNotExist:
+        messages.info(request, 'Please create your company profile first.')
+        return redirect('create_company')
+
+    return render(request, 'employer/company_profile.html', {
+        'company': company
+    })
+
+@login_required
+def edit_company(request):
+    profile = request.user.userprofile
+
+    if profile.role != 'employer':
+        messages.error(request, 'Access denied.')
+        return redirect('home')
+
+    try:
+        company = Company.objects.get(employer=profile)
+    except Company.DoesNotExist:
+        messages.error(request, 'Please create your company profile first.')
+        return redirect('create_company')
+
+    if request.method == 'POST':
+        form = CompanyForm(
+            request.POST,
+            request.FILES,
+            instance=company
+        )
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Company profile updated successfully.')
+            return redirect('company_profile')
+
+    else:
+        form = CompanyForm(instance=company)
+
+    return render(request, 'employer/company_form.html', {
+        'form': form,
+        'edit_mode': True
+    })
+@login_required
+def delete_company(request):
+    profile = request.user.userprofile
+
+    if profile.role != 'employer':
+        messages.error(request, 'Access denied.')
+        return redirect('home')
+
+    try:
+        company = Company.objects.get(employer=profile)
+    except Company.DoesNotExist:
+        messages.error(request, 'Company profile not found.')
+        return redirect('employer_dashboard')
+
+    if request.method == 'POST':
+        company.delete()
+        messages.success(request, 'Company profile and its associated data have been deleted.')
+        return redirect('employer_dashboard')
+
+    return render(request, 'employer/delete_company.html', {
+        'company': company
+    })

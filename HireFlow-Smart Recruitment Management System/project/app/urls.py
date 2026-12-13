@@ -23,5 +23,9 @@ urlpatterns = [
     path('employer/applications/<int:id>/schedule-interview/',views.schedule_interview,name='schedule_interview'),
     path('candidate/interviews/',views.candidate_interviews,name='candidate_interviews'),
     path('candidate/my-applications/',views.my_applications,name='my_applications'),
-    
+    path('profile/', views.my_profile, name='my_profile'),
+    path('profile/edit/', views.edit_profile, name='edit_profile'),
+    path('employer/company/', views.company_profile, name='company_profile'),
+    path('employer/company/edit/', views.edit_company, name='edit_company'),
+   path('employer/company/delete/', views.delete_company, name='delete_company'),
 ]

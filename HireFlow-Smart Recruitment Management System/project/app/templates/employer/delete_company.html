@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Company{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+        <div class="card-body p-4">
+
+            <h2 class="text-danger">Delete Company Profile</h2>
+
+            <p>
+                Are you sure you want to delete
+                <strong>{{ company.name }}</strong>?
+            </p>
+
+            <p class="text-danger">
+                Warning: All jobs, applications, and interviews
+                associated with this company will also be deleted.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete Company
+                </button>
+
+                <a href="{% url 'company_profile' %}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
