@@ -74,3 +74,16 @@ class InterviewForm(forms.ModelForm):
                 attrs={'type': 'datetime-local'}
             ),
         }
+
+
+
+class UserUpdateForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['username', 'first_name', 'last_name', 'email']
+
+
+class ProfileUpdateForm(forms.ModelForm):
+    class Meta:
+        model = UserProfile
+        fields = ['phone', 'profile_image']

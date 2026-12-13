@@ -1,53 +1,124 @@
+
 {% extends "base.html" %}
-{% block title %}
-<title>JOb APPlication page</title>{% endblock %}
+
+{% block title %}Applicants for {{ job.title }} | HireFlow{% endblock %}
+
 {% block content %}
 
-<h1>Applicants for {{ job.title }}</h1>
+<section class="applicants-page">
+    <div class="container py-5">
 
-<hr>
-
-{% for application in applications %}
-
-    <div>
-        <h3>{{ application.candidate.user.username }}</h3>
-
-        <p>Email: {{ application.candidate.user.email }}</p>
-
-        <p>Applied: {{ application.applied_at }}</p>
-
-        <p>
-            Current Status:
-            <strong>{{ application.get_status_display }}</strong>
-        </p>
-
-        <a href="{{ application.resume.url }}" target="_blank">
-            View Resume
+        <a href="{% url 'manage_jobs' %}" class="back-to-jobs">
+            ← Back to Manage Jobs
         </a>
 
-        <form method="POST"
-              action="{% url 'update_application_status' application.id %}">
-            {% csrf_token %}
+        <div class="applicants-heading">
+            <span class="dashboard-label">EMPLOYER PORTAL</span>
+            <h1>Job Applicants</h1>
+            <p>Review candidates who applied for this position.</p>
+        </div>
 
-            <select name="status">
-                {% for value, label in application.status_choices %}
-                    <option value="{{ value }}"
-                        {% if application.status == value %}selected{% endif %}>
-                        {{ label }}
-                    </option>
-                {% endfor %}
-            </select>
+        <div class="applicants-job-banner">
+            <div class="applicants-job-icon">💼</div>
+            <div>
+                <span>JOB POSITION</span>
+                <h2>{{ job.title }}</h2>
+                <p>{{ job.company.name }} · {{ job.location }}</p>
+            </div>
+        </div>
 
-            <button type="submit">Update Status</button>
-        </form>
+        <div class="applicants-list-heading">
+            <h3>Candidate Applications</h3>
+            <span>{{ applications|length }} applicants</span>
+        </div>
+
+        <div class="applicants-list">
+
+            {% for application in applications %}
+
+                <div class="applicant-card">
+
+                    <div class="applicant-main">
+
+                        <div class="applicant-avatar">
+                            {{ application.candidate.user.username|first|upper }}
+                        </div>
+
+                        <div class="applicant-details">
+                            <h3>{{ application.candidate.user.username }}</h3>
+                            <p>{{ application.candidate.user.email }}</p>
+                            <small>
+                                Applied:
+                                {{ application.applied_at|date:"d M Y, h:i A" }}
+                            </small>
+                        </div>
+
+                        <div class="applicant-current-status">
+                            <span class="status-badge status-{{ application.status }}">
+                                {{ application.get_status_display }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    {% if application.resume %}
+                        <div class="applicant-resume">
+                            <a href="{{ application.resume.url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-outline-primary btn-sm">
+                                View Resume ↗
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    <hr>
+
+                    <div class="applicant-management">
+
+                        <div>
+                            <h5>Update Application Status</h5>
+                            <p>Change the candidate's recruitment progress.</p>
+                        </div>
+
+                        <form method="POST"
+                              action="{% url 'update_application_status' application.id %}"
+                              class="applicant-status-form">
+
+                            {% csrf_token %}
+
+                            <select name="status" class="form-select">
+                                {% for value, label in application.status_choices %}
+                                    <option value="{{ value }}"
+                                        {% if application.status == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <button type="submit" class="btn btn-hireflow btn-sm">
+                                Update Status
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="applicants-empty">
+                    <div>👥</div>
+                    <h3>No Applicants Yet</h3>
+                    <p>No candidates have applied for this job yet.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
     </div>
-
-    <hr>
-
-{% empty %}
-    <p>No applicants have applied for this job yet.</p>
-{% endfor %}
-
-<a href="{% url 'manage_jobs' %}">Back to Manage Jobs</a>
+</section>
 
 {% endblock %}

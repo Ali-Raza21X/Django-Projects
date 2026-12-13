@@ -1,28 +1,104 @@
 
-<h1>Manage Jobs</h1>
+{% extends "base.html" %}
 
-{% for job in jobs %}
-    <div>
-        <h3>{{ job.title }}</h3>
+{% block title %}Manage Jobs | HireFlow{% endblock %}
 
-        <p>Location: {{ job.location }}</p>
-        <p>Job Type: {{ job.get_job_type_display }}</p>
-        <p>Deadline: {{ job.deadline }}</p>
+{% block content %}
 
-        <p>
-            Status:
-            {% if job.is_active %}
-                Active
-            {% else %}
-                Inactive
-            {% endif %}
-        </p>
+<section class="manage-jobs-page">
+    <div class="container py-5">
+
+        <!-- Heading -->
+        <div class="manage-jobs-heading">
+            <div>
+                <span class="dashboard-label">EMPLOYER PORTAL</span>
+                <h1>Manage Your Jobs</h1>
+                <p>Monitor your job postings and manage incoming applications.</p>
+            </div>
+
+            <a href="{% url 'create_job' %}" class="btn btn-hireflow">
+                + Post New Job
+            </a>
+        </div>
+
+        <!-- Jobs List -->
+        <div class="manage-jobs-list">
+
+            {% for job in jobs %}
+
+                <div class="manage-job-card">
+
+                    <!-- Job Information -->
+                    <div class="manage-job-main">
+
+                        <div class="manage-job-icon">
+                            💼
+                        </div>
+
+                        <div class="manage-job-details">
+                            <h3>{{ job.title }}</h3>
+
+                            <p class="manage-job-company">
+                                {{ job.company.name }}
+                            </p>
+
+                            <div class="manage-job-meta">
+                                <span>📍 {{ job.location }}</span>
+                                <span>💼 {{ job.get_job_type_display }}</span>
+                                <span>📅 Deadline: {{ job.deadline|date:"d M Y" }}</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Status -->
+                    <div class="manage-job-status">
+                        {% if job.is_active %}
+                            <span class="job-status-active">● Active</span>
+                        {% else %}
+                            <span class="job-status-inactive">● Inactive</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="manage-job-actions">
+
+                        <a href="{% url 'job_applicants' job.id %}"
+                           class="btn btn-hireflow btn-sm">
+                            View Applicants
+                        </a>
+
+                        <a href="{% url 'edit_job' job.id %}"
+                           class="btn btn-outline-primary btn-sm">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_job' job.id %}"
+                           class="btn btn-outline-danger btn-sm">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="manage-jobs-empty">
+                    <div>💼</div>
+                    <h3>No Jobs Posted Yet</h3>
+                    <p>You haven't posted any jobs. Create your first job posting to start attracting candidates.</p>
+
+                    <a href="{% url 'create_job' %}" class="btn btn-hireflow">
+                        Post Your First Job →
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
     </div>
+</section>
 
-    <hr>
-<a href="{% url 'edit_job' job.id %}">Edit Job</a>
-<a href="{% url 'delete_job' job.id %}">Delete Job</a>
-<a href="{% url 'job_applicants' job.id %}">View Applicants</a>
-{% empty %}
-    <p>You havenot posted any jobs yet.</p>
-{% endfor %}
+{% endblock %}

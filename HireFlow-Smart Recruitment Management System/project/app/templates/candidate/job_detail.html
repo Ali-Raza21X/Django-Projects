@@ -1,37 +1,125 @@
+
 {% extends "base.html" %}
-{% block title %}CD Page{% endblock %}
+
+{% block title %}{{ job.title }} | HireFlow{% endblock %}
+
 {% block content %}
 
-<h1>{{ job.title }}</h1>
+<section class="job-detail-page">
+    <div class="container py-5">
 
-<h3>{{ job.company.name }}</h3>
+        <!-- Back Link -->
+        <a href="{% url 'job_list' %}" class="back-to-jobs">
+            ← Back to Jobs
+        </a>
 
-<p><strong>Location:</strong> {{ job.location }}</p>
+        <div class="row g-4 mt-2">
 
-<p><strong>Job Type:</strong> {{ job.get_job_type_display }}</p>
+            <!-- Main Job Details -->
+            <div class="col-lg-8">
+                <div class="job-detail-card">
 
-<p><strong>Salary:</strong>
-    {{ job.salary_min|default:"Not specified" }} -
-    {{ job.salary_max|default:"Not specified" }}
-</p>
+                    <div class="job-detail-header">
+                        <div class="company-avatar company-avatar-large">
+                            {{ job.company.name|first|upper }}
+                        </div>
 
-<p><strong>Deadline:</strong> {{ job.deadline }}</p>
+                        <div>
+                            <span class="job-type-badge">
+                                {{ job.get_job_type_display }}
+                            </span>
+                            <h1>{{ job.title }}</h1>
+                            <h5>{{ job.company.name }}</h5>
+                        </div>
+                    </div>
 
-<hr>
+                    <hr>
 
-<h3>Job Description</h3>
-<p>{{ job.description|linebreaks }}</p>
+                    <!-- Job Information -->
+                    <div class="job-info-grid">
 
-<h3>Requirements</h3>
-<p>{{ job.requirements|linebreaks }}</p>
+                        <div class="job-info-item">
+                            <span>📍 Location</span>
+                            <strong>{{ job.location }}</strong>
+                        </div>
 
-<hr>
+                        <div class="job-info-item">
+                            <span>💰 Salary</span>
+                            <strong>
+                                {{ job.salary_min|default:"Not specified" }}
+                                -
+                                {{ job.salary_max|default:"Not specified" }}
+                            </strong>
+                        </div>
 
-{% if application_exists %}
-    <p>You have already applied for this job.</p>
-{% else %}
-    <a href="{% url 'apply_job' job.id %}">Apply Now</a>
-{% endif %}
+                        <div class="job-info-item">
+                            <span>📅 Application Deadline</span>
+                            <strong>{{ job.deadline|date:"d M Y" }}</strong>
+                        </div>
 
-<a href="{% url 'job_list' %}">Back to Jobs</a>
+                        <div class="job-info-item">
+                            <span>🕒 Job Type</span>
+                            <strong>{{ job.get_job_type_display }}</strong>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Description -->
+                    <div class="job-detail-section">
+                        <h3>About This Job</h3>
+                        <p>{{ job.description|linebreaks }}</p>
+                    </div>
+
+                    <!-- Requirements -->
+                    <div class="job-detail-section">
+                        <h3>Requirements</h3>
+                        <p>{{ job.requirements|linebreaks }}</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Apply Sidebar -->
+            <div class="col-lg-4">
+                <div class="job-apply-card">
+
+                    <h4>Interested in this position?</h4>
+                    <p>Take the next step and submit your application.</p>
+
+                    {% if application_exists %}
+                        <div class="already-applied">
+                            <strong>✓ Application Submitted</strong>
+                            <p class="mb-0">You have already applied for this job.</p>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'apply_job' job.id %}"
+                           class="btn btn-hireflow w-100 py-3">
+                            Apply Now →
+                        </a>
+                    {% endif %}
+
+                    <hr>
+
+                    <h6>Company</h6>
+                    <p class="company-name-detail">{{ job.company.name }}</p>
+
+                    <h6>Location</h6>
+                    <p>{{ job.location }}</p>
+
+                    <h6>Deadline</h6>
+                    <p>{{ job.deadline|date:"d M Y" }}</p>
+
+                    <a href="{% url 'job_list' %}" class="browse-more-link">
+                        Browse More Jobs →
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
 {% endblock %}

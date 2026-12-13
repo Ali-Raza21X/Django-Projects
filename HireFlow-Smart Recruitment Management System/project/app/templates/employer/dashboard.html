@@ -1,31 +1,134 @@
+
 {% extends "base.html" %}
-{% block title %}ED Page{% endblock %}
+
+{% block title %}Employer Dashboard | HireFlow{% endblock %}
+
 {% block content %}
 
-<h2>Employer dash</h2>
-<a href="{% url 'create_company' %}">Create Company Profile</a>
-<a href="{% url 'create_job' %}">Create Job</a>
-<a href="{% url 'manage_jobs' %}">Manage Jobs</a>
-<a href="{% url 'logout' %}">Logout</a>
-<h2>Dashboard Overview</h2>
+<section class="employer-dashboard">
+    <div class="container py-5">
 
-<div>
-    <h3>Total Jobs</h3>
-    <p>{{ total_jobs }}</p>
-</div>
+        <!-- Welcome Section -->
+        <div class="employer-welcome">
+            <div>
+                <span class="dashboard-label">EMPLOYER WORKSPACE</span>
+                <h1>Welcome back, {{ user.username }}!</h1>
+                <p>Manage your recruitment activities, discover talent, and build your dream team.</p>
 
-<div>
-    <h3>Active Jobs</h3>
-    <p>{{ active_jobs }}</p>
-</div>
+                <div class="employer-welcome-actions">
+                    <a href="{% url 'create_job' %}" class="btn btn-hireflow">
+                        + Post a New Job
+                    </a>
+                    <a href="{% url 'manage_jobs' %}" class="btn btn-outline-light">
+                        Manage Jobs
+                    </a>
+                </div>
+            </div>
 
-<div>
-    <h3>Total Applications</h3>
-    <p>{{ total_applications }}</p>
-</div>
+            <div class="employer-welcome-icon">
+                🏢
+            </div>
+        </div>
 
-<div>
-    <h3>Shortlisted Candidates</h3>
-    <p>{{ shortlisted }}</p>
-</div>
+        <!-- Statistics -->
+        <div class="employer-stats-heading">
+            <h3>Recruitment Overview</h3>
+            <p>Here is a summary of your recruitment activity.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon blue">💼</div>
+                    <p>Total Jobs</p>
+                    <h2>{{ total_jobs }}</h2>
+                    <span>All posted positions</span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Active Jobs</p>
+                    <h2>{{ active_jobs }}</h2>
+                    <span>Currently active positions</span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon orange">📄</div>
+                    <p>Applications</p>
+                    <h2>{{ total_applications }}</h2>
+                    <span>Applications received</span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon purple">⭐</div>
+                    <p>Shortlisted</p>
+                    <h2>{{ shortlisted }}</h2>
+                    <span>Promising candidates</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Management Actions -->
+        <div class="employer-management-section">
+
+            <div class="section-heading-dashboard">
+                <h3>Manage Your Recruitment</h3>
+                <p>Everything you need to manage your hiring process.</p>
+            </div>
+
+            <div class="row g-4 mt-2">
+
+                <div class="col-md-4">
+                    <a href="{% url 'create_company' %}" class="action-card">
+                        <div class="action-icon">🏢</div>
+                        <h5>Company Profile</h5>
+                        <p>Manage your company details and business information.</p>
+                        <span>Manage Company →</span>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{% url 'create_job' %}" class="action-card">
+                        <div class="action-icon">➕</div>
+                        <h5>Post a Job</h5>
+                        <p>Create a new vacancy and attract qualified candidates.</p>
+                        <span>Create Position →</span>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{% url 'manage_jobs' %}" class="action-card">
+                        <div class="action-icon">📋</div>
+                        <h5>Manage Jobs</h5>
+                        <p>Review job postings and manage received applications.</p>
+                        <span>View Positions →</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="dashboard-bottom employer-bottom">
+            <div>
+                <h5>Ready to find your next great employee?</h5>
+                <p>Keep your recruitment process organized with HireFlow.</p>
+            </div>
+
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger">
+                Logout
+            </a>
+        </div>
+
+    </div>
+</section>
+
 {% endblock %}

@@ -1,17 +1,101 @@
+
 {% extends "base.html" %}
-{% block title %}Login Page{% endblock %}
+
+{% block title %}Login | HireFlow{% endblock %}
+
 {% block content %}
 
-<h2>HireFlow Login</h2>
+<section class="auth-page">
+    <div class="container">
+        <div class="auth-layout">
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Login</button>
-</form>
-{% for message in messages %}
-    <p>{{ message }}</p>
-{% endfor %}
+            <div class="auth-form-card">
 
-<a href="{% url 'register' %}">Create an account</a>
+                <div class="auth-brand-icon">HF</div>
+
+                <span class="dashboard-label">WELCOME BACK</span>
+
+                <h1>Sign In to HireFlow</h1>
+
+                <p class="auth-description">
+                    Access your account and continue your recruitment journey.
+                </p>
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="auth-field">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <small class="text-danger d-block">{{ error }}</small>
+                            {% endfor %}
+
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-hireflow auth-submit">
+                        Login to Your Account →
+                    </button>
+                </form>
+
+                <div class="auth-switch">
+                    Don't have an account?
+                    <a href="{% url 'register' %}">Create an account</a>
+                </div>
+
+            </div>
+
+            <div class="auth-info-panel">
+
+                <div class="auth-info-content">
+                    <span class="auth-info-label">YOUR CAREER STARTS HERE</span>
+
+                    <h2>Connecting Talent with Opportunity.</h2>
+
+                    <p>
+                        HireFlow brings candidates and employers together.
+                        Find opportunities, discover talent, and manage
+                        recruitment in one place.
+                    </p>
+
+                    <div class="auth-feature">
+                        <span>✓</span>
+                        <div>
+                            <strong>For Candidates</strong>
+                            <small>Discover jobs and track applications.</small>
+                        </div>
+                    </div>
+
+                    <div class="auth-feature">
+                        <span>✓</span>
+                        <div>
+                            <strong>For Employers</strong>
+                            <small>Post jobs and manage applicants.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-info-footer">
+                    HireFlow · Smart Recruitment Management
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
 {% endblock %}

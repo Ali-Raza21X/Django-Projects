@@ -1,46 +1,171 @@
-<h2>Available Jobs</h2>
-<form method="GET">
-    <input
-        type="text"
-        name="search"
-        placeholder="Search job title..."
-        value="{{ search }}"
-    >
 
-    <select name="job_type">
-        <option value="">All Job Types</option>
+{% extends "base.html" %}
 
-        {% for value, label in job_types %}
-            <option value="{{ value }}"
-                {% if selected_type == value %}selected{% endif %}>
-                {{ label }}
-            </option>
-        {% endfor %}
-    </select>
+{% block title %}Find Jobs | HireFlow{% endblock %}
 
-    <input
-        type="text"
-        name="location"
-        placeholder="Location..."
-        value="{{ location }}"
-    >
+{% block content %}
 
-    <button type="submit">Search</button>
-    <a href="{% url 'job_list' %}">Clear</a>
-</form>
+<section class="jobs-page">
+    <div class="container py-5">
 
-<hr>
-{% for job in jobs %}
-    <div>
-        <h3>{{ job.title }}</h3>
-        <p>Company: {{ job.company.name }}</p>
-        <p>Location: {{ job.location }}</p>
-        <p>Job Type: {{ job.get_job_type_display }}</p>
-        <a href="{% url 'job_detail' job.id %}">
-    View Details
-</a>
+        <!-- Page Heading -->
+        <div class="jobs-heading">
+            <span class="dashboard-label">CAREER OPPORTUNITIES</span>
+            <h1>Find Your Next Opportunity</h1>
+            <p>Explore jobs, discover companies, and take the next step in your career.</p>
+        </div>
+
+        <!-- Search Filters -->
+        <div class="job-search-box">
+            <form method="GET">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-lg-4 col-md-6">
+                        <label class="form-label">Job Title</label>
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control"
+                            placeholder="e.g. Python Developer"
+                            value="{{ search }}"
+                        >
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label">Job Type</label>
+                        <select name="job_type" class="form-select">
+                            <option value="">All Job Types</option>
+                            {% for value, label in job_types %}
+                                <option value="{{ value }}"
+                                    {% if selected_type == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label">Location</label>
+                        <input
+                            type="text"
+                            name="location"
+                            class="form-control"
+                            placeholder="Enter location"
+                            value="{{ location }}"
+                        >
+                    </div>
+
+                    <div class="col-lg-2 col-md-6 d-flex gap-2">
+                        <button type="submit" class="btn btn-hireflow w-100">
+                            Search
+                        </button>
+                        <a href="{% url 'job_list' %}" class="btn btn-outline-secondary">
+                            Clear
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Heading -->
+        <div class="jobs-results-heading">
+            <div>
+                <h3>Available Jobs</h3>
+                <p>Find opportunities that match your interests.</p>
+            </div>
+            <span class="jobs-count">
+                {{ page_obj.paginator.count }} Jobs Found
+            </span>
+        </div>
+
+        <!-- Job Cards -->
+        <div class="row g-4">
+
+            {% for job in jobs %}
+                <div class="col-lg-6">
+                    <div class="job-card">
+
+                        <div class="job-card-top">
+                            {% comment %} <div class="company-avatar">
+                                {{ job.company.name|first|upper }}
+                            </div> {% endcomment %}
+
+                            <span class="job-type-badge">
+                                {{ job.get_job_type_display }}
+                            </span>
+                        </div>
+
+                        <h4>{{ job.title }}</h4>
+                        <h6>{{ job.company.name }}</h6>
+
+                        <div class="job-meta">
+                            <span>📍 {{ job.location }}</span>
+                            <span>📅 Deadline: {{ job.deadline|date:"d M Y" }}</span>
+                        </div>
+
+                        <p class="job-description">
+                            {{ job.description|truncatewords:25 }}
+                        </p>
+
+                        <div class="job-card-footer">
+                            <div class="job-salary">
+                                {% if job.salary_min or job.salary_max %}
+                                    {% if job.salary_min %}{{ job.salary_min }}{% else %}Negotiable{% endif %}
+                                    -
+                                    {% if job.salary_max %}{{ job.salary_max }}{% else %}Negotiable{% endif %}
+                                {% else %}
+                                    Salary not specified
+                                {% endif %}
+                            </div>
+
+                            <a href="{% url 'job_detail' job.id %}" class="btn btn-hireflow">
+                                View Details →
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            {% empty %}
+                <div class="col-12">
+                    <div class="no-jobs-card">
+                        <div>🔍</div>
+                        <h4>No Jobs Found</h4>
+                        <p>Try changing your search keywords or filters.</p>
+                        <a href="{% url 'job_list' %}" class="btn btn-hireflow">
+                            View All Jobs
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+            <div class="jobs-pagination">
+
+                {% if page_obj.has_previous %}
+                    <a href="{% querystring page=page_obj.previous_page_number %}" class="page-link-custom">
+                        ← Previous
+                    </a>
+                {% endif %}
+
+                <span class="page-number">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="{% querystring page=page_obj.next_page_number %}" class="page-link-custom">
+                        Next →
+                    </a>
+                {% endif %}
+
+            </div>
+        {% endif %}
+
     </div>
-    <hr>
-{% empty %}
-    <p>No jobs available right now.</p>
-{% endfor %}
+</section>
+
+{% endblock %}

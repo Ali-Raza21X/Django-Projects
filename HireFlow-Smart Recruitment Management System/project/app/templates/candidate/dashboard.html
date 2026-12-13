@@ -1,17 +1,121 @@
+
 {% extends "base.html" %}
-{% block title %}CD Page{% endblock %}
+
+{% block title %}Candidate Dashboard | HireFlow{% endblock %}
+
 {% block content %}
 
-<h2>Candidate dash</h2>
-<a href="{% url 'job_list' %}">Browse Jobs</a>
-<a href="{% url 'candidate_interviews' %}">My Interviews</a>
-<a href="{% url 'my_applications' %}">My Applications</a>
-<a href="{% url 'logout' %}">Logout</a>
-<h2>Dashboard Overview</h2>
+<div class="dashboard-wrapper">
+    <div class="container py-5">
 
-<p>Total Applications: {{ total_applications }}</p>
-<p>Pending Applications: {{ pending_applications }}</p>
-<p>Shortlisted Applications: {{ shortlisted_applications }}</p>
-<p>Scheduled Interviews: {{ total_interviews }}</p>
+        <!-- Welcome Section -->
+        <div class="dashboard-welcome">
+            <div>
+                <span class="dashboard-label">CANDIDATE PORTAL</span>
+                <h1>Welcome back, {{ user.username }}!</h1>
+                <p>Track your job applications and manage your career journey.</p>
+            </div>
+
+            <a href="{% url 'job_list' %}" class="btn btn-hireflow btn-lg">
+                Find Jobs
+            </a>
+        </div>
+
+        <!-- Statistics -->
+        <div class="row g-4 mt-3">
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📄</div>
+                    <p>Total Applications</p>
+                    <h2>{{ total_applications }}</h2>
+                    <span>Applications submitted</span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon orange">⏳</div>
+                    <p>Pending</p>
+                    <h2>{{ pending_applications }}</h2>
+                    <span>Awaiting review</span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon green">⭐</div>
+                    <p>Shortlisted</p>
+                    <h2>{{ shortlisted_applications }}</h2>
+                    <span>Applications shortlisted</span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon purple">📅</div>
+                    <p>Interviews</p>
+                    <h2>{{ total_interviews }}</h2>
+                    <span>Scheduled interviews</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dashboard-section mt-5">
+            <div class="section-heading-dashboard">
+                <div>
+                    <h3>Quick Actions</h3>
+                    <p>Manage your recruitment activities.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <a href="{% url 'job_list' %}" class="action-card">
+                        <div class="action-icon">🔎</div>
+                        <h5>Browse Jobs</h5>
+                        <p>Discover new career opportunities.</p>
+                        <span>Explore Jobs →</span>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{% url 'my_applications' %}" class="action-card">
+                        <div class="action-icon">📋</div>
+                        <h5>My Applications</h5>
+                        <p>Check the status of your applications.</p>
+                        <span>View Applications →</span>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{% url 'candidate_interviews' %}" class="action-card">
+                        <div class="action-icon">🤝</div>
+                        <h5>My Interviews</h5>
+                        <p>View your scheduled interviews.</p>
+                        <span>View Interviews →</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Account Section -->
+        <div class="dashboard-bottom mt-5">
+            <div>
+                <h5>Keep moving forward!</h5>
+                <p>Stay updated with your applications and upcoming interviews.</p>
+            </div>
+
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger">
+                Logout
+            </a>
+        </div>
+
+    </div>
+</div>
+
 {% endblock %}
- 

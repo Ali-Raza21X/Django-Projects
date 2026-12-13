@@ -1,4 +1,143 @@
+
 {% extends "base.html" %}
+
+{% block title %}HireFlow | Smart Recruitment Platform{% endblock %}
+
 {% block content %}
-<h2> home page</h2>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+
+            <div class="col-lg-7">
+                <span class="hero-badge">SMART RECRUITMENT PLATFORM</span>
+
+                <h1 class="hero-title mt-4">
+                    Find the Right Talent.
+                    <span>Build Your Future.</span>
+                </h1>
+
+                <p class="hero-description mt-4">
+                    HireFlow connects talented candidates with great
+                    opportunities. Discover jobs, manage applications,
+                    and simplify recruitment — all in one place.
+                </p>
+
+                <div class="hero-buttons mt-4">
+                    {% if user.is_authenticated %}
+                        {% if user.userprofile.role == 'candidate' %}
+                            <a href="{% url 'job_list' %}" class="btn btn-hireflow btn-lg">
+                                Explore Jobs
+                            </a>
+                            <a href="{% url 'candidate_dashboard' %}" class="btn btn-outline-primary btn-lg">
+                                My Dashboard
+                            </a>
+                        {% elif user.userprofile.role == 'employer' %}
+                            <a href="{% url 'create_job' %}" class="btn btn-hireflow btn-lg">
+                                Post a Job
+                            </a>
+                            <a href="{% url 'employer_dashboard' %}" class="btn btn-outline-primary btn-lg">
+                                My Dashboard
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'register' %}" class="btn btn-hireflow btn-lg">
+                            Get Started
+                        </a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">
+                            Sign In
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-5 mt-5 mt-lg-0">
+                <div class="hero-visual">
+                    <div class="hero-icon">💼</div>
+                    <h3>Opportunity Starts Here</h3>
+                    <p>Connect. Discover. Grow.</p>
+
+                    <div class="hero-mini-card">
+                        <span>✓</span> Find opportunities
+                    </div>
+                    <div class="hero-mini-card">
+                        <span>✓</span> Manage applications
+                    </div>
+                    <div class="hero-mini-card">
+                        <span>✓</span> Schedule interviews
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-label">WHY HIREFLOW?</span>
+            <h2>Everything You Need to Move Forward</h2>
+            <p>A simpler way to connect employers and job seekers.</p>
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🔎</div>
+                    <h4>Discover Jobs</h4>
+                    <p>
+                        Explore job opportunities and find positions
+                        that match your skills and career goals.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h4>Recruit Talent</h4>
+                    <p>
+                        Employers can publish job openings and manage
+                        applications from one convenient dashboard.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h4>Manage Interviews</h4>
+                    <p>
+                        Organize interviews and keep candidates informed
+                        throughout the recruitment process.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2>Ready to Take the Next Step?</h2>
+        <p>Join HireFlow and make your next career move or hire.</p>
+
+        {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-light btn-lg mt-3">
+                Create Your Account
+            </a>
+        {% endif %}
+    </div>
+</section>
+
 {% endblock %}
+ 

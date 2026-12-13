@@ -47,10 +47,12 @@ def user_login(request):
 
     return render(request,'registration/login.html', {'form':form})
 
+
 def user_logout(request):
-    auth_logout=(request)
-    messages.success(request,'You have logged out successfully.')
+    auth_logout(request)
+    messages.success(request, 'You have logged out successfully.')
     return redirect('login')
+
 
 
 @login_required

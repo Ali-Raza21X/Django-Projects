@@ -18,7 +18,6 @@ urlpatterns = [
     path('employer/jobs/<int:id>/edit/', views.edit_job, name='edit_job'),
     path('employer/jobs/<int:id>/delete/', views.delete_job, name='delete_job'),
     path('employer/applications/<int:id>/status/',views.update_application_status,name='update_application_status'),
-    path('employer/applications/<int:id>/status/',views.update_application_status,name='update_application_status'),
     path('employer/jobs/<int:id>/applicants/', views.job_applicants, name='job_applicants'),
     path('employer/applications/<int:id>/status/', views.update_application_status,name='update_application_status'),
     path('employer/applications/<int:id>/schedule-interview/',views.schedule_interview,name='schedule_interview'),

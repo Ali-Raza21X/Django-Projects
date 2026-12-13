@@ -1,20 +1,96 @@
+
 {% extends "base.html" %}
-{% block title %}CD Page{% endblock %}
+
+{% block title %}{{ company.name }} | Company Profile{% endblock %}
+
 {% block content %}
 
-   <h1>Company Profile</h1>
+<section class="company-profile-page">
+    <div class="container py-5">
 
-    {% if company.logo %}
-        <img src="{{ company.logo.url }}" width="120" alt="Company logo">
-    {% endif %}
+        <a href="{% url 'employer_dashboard' %}" class="back-to-jobs">
+            ← Back to Dashboard
+        </a>
 
-    <h2>{{ company.name }}</h2>
+        <div class="company-profile-card">
 
-    <p><strong>Description:</strong> {{ company.description }}</p>
-    <p><strong>Website:</strong> {{ company.website }}</p>
-    <p><strong>Location:</strong> {{ company.location }}</p>
+            <!-- Company Header -->
+            <div class="company-profile-header">
 
-    <a href="{% url 'employer_dashboard' %}">Back to Dashboard</a>
+                <div class="company-profile-logo">
+                    {% if company.logo %}
+                        <img src="{{ company.logo.url }}" alt="{{ company.name }} logo">
+                    {% else %}
+                        <span>{{ company.name|first|upper }}</span>
+                    {% endif %}
+                </div>
 
-    
+                <div class="company-profile-title">
+                    <span class="dashboard-label">YOUR COMPANY</span>
+                    <h1>{{ company.name }}</h1>
+                    <p>🏢 {{ company.location }}</p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- Company Information -->
+            <div class="company-profile-content">
+
+                <div class="company-profile-section">
+                    <h3>About the Company</h3>
+
+                    {% if company.description %}
+                        <p>{{ company.description|linebreaks }}</p>
+                    {% else %}
+                        <p class="text-muted">No company description has been added yet.</p>
+                    {% endif %}
+                </div>
+
+                <div class="company-profile-section">
+                    <h3>Company Information</h3>
+
+                    <div class="company-profile-info">
+
+                        <div>
+                            <span>Company Name</span>
+                            <strong>{{ company.name }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Location</span>
+                            <strong>{{ company.location|default:"Not specified" }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Website</span>
+                            {% if company.website %}
+                                <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">
+                                    Visit Company Website ↗
+                                </a>
+                            {% else %}
+                                <strong>Not provided</strong>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="company-profile-footer">
+                <p>Keep your company information accurate and up to date.</p>
+
+                <a href="{% url 'employer_dashboard' %}" class="btn btn-hireflow">
+                    Back to Dashboard →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
 {% endblock %}

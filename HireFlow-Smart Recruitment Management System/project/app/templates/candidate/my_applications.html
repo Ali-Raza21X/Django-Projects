@@ -1,25 +1,92 @@
+
 {% extends "base.html" %}
-{% block title %}
-<title>MY Application</title>
-{% endblock %}
+
+{% block title %}My Applications | HireFlow{% endblock %}
+
 {% block content %}
-<h1>My Applications</h1>
 
-{% for application in applications %}
-    <div>
-        <h3>{{ application.job.title }}</h3>
-        <p>Company: {{ application.job.company.name }}</p>
-        <p>Applied: {{ application.applied_at|date:"d M Y" }}</p>
-        <p>Status: {{ application.get_status_display }}</p>
+<section class="my-applications-page">
+    <div class="container py-5">
 
-        {% if application.resume %}
-            <a href="{{ application.resume.url }}" target="_blank">
-                View Resume
+        <div class="applications-heading">
+            <span class="dashboard-label">CANDIDATE PORTAL</span>
+            <h1>My Applications</h1>
+            <p>Track your job applications and stay updated on your progress.</p>
+        </div>
+
+        <!-- Application Summary -->
+        <div class="applications-summary">
+            <div>
+                <h3>{{ applications|length }}</h3>
+                <p>Applications Listed</p>
+            </div>
+            <a href="{% url 'job_list' %}" class="btn btn-hireflow">
+                Find More Jobs →
             </a>
-        {% endif %}
+        </div>
+
+        <!-- Application List -->
+        <div class="applications-list">
+
+            {% for application in applications %}
+                <div class="application-item">
+
+                    <div class="application-item-main">
+
+                        <div class="company-avatar">
+                            {{ application.job.company.name|first|upper }}
+                        </div>
+
+                        <div class="application-title">
+                            <h4>{{ application.job.title }}</h4>
+                            <h6>{{ application.job.company.name }}</h6>
+                            <div class="application-meta">
+                                <span>📍 {{ application.job.location }}</span>
+                                <span>📅 Applied {{ application.applied_at|date:"d M Y" }}</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="application-item-actions">
+
+                        <div class="application-status">
+                            <span class="status-label">Application Status</span>
+
+                            <span class="status-badge status-{{ application.status }}">
+                                {{ application.get_status_display }}
+                            </span>
+                        </div>
+
+                        {% if application.resume %}
+                            <a href="{{ application.resume.url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-outline-primary btn-sm">
+                                View Resume ↗
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="applications-empty">
+                    <div class="empty-icon">📄</div>
+                    <h3>No Applications Yet</h3>
+                    <p>You haven't applied for any jobs. Explore available opportunities and submit your first application.</p>
+                    <a href="{% url 'job_list' %}" class="btn btn-hireflow">
+                        Explore Jobs →
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
     </div>
-    <hr>
-{% empty %}
-    <p>You haven't applied for any jobs yet.</p>
-{% endfor %}
+</section>
+
 {% endblock %}

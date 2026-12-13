@@ -1,27 +1,137 @@
+
 {% extends "base.html" %}
-{% block title %}CD Page{% endblock %}
+
+{% block title %}
+    {% if edit_mode %}Edit Job{% else %}Post a Job{% endif %} | HireFlow
+{% endblock %}
+
 {% block content %}
-<h2>
-    {% if edit_mode %}
-        Edit Job
-    {% else %}
-        Create a Job
-    {% endif %}
-</h2>
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
+<section class="job-form-page">
+    <div class="container py-5">
 
-    <button type="submit">
-        {% if edit_mode %}
-            Update Job
-        {% else %}
-            Post Job
-        {% endif %}
-    </button>
-</form>
+        <a href="{% url 'employer_dashboard' %}" class="back-to-jobs">
+            ← Back to Dashboard
+        </a>
 
-<a href="{% url 'employer_dashboard' %}">Back to Dashboard</a>
+        <div class="job-form-layout">
+
+            <!-- Main Form -->
+            <div class="job-form-card">
+
+                <div class="job-form-heading">
+                    <span class="dashboard-label">EMPLOYER PORTAL</span>
+
+                    <h1>
+                        {% if edit_mode %}
+                            Edit Job Posting
+                        {% else %}
+                            Create a New Job
+                        {% endif %}
+                    </h1>
+
+                    <p>
+                        {% if edit_mode %}
+                            Update your job information and keep candidates informed.
+                        {% else %}
+                            Share your opportunity and find the right talent for your company.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="job-form-field">
+
+                            <label for="{{ field.id_for_label }}" class="form-label">
+                                {{ field.label }}
+                                {% if field.field.required %}
+                                    <span class="text-danger">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small class="field-help">{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+
+                        </div>
+                    {% endfor %}
+
+                    <div class="job-form-actions">
+
+                        <button type="submit" class="btn btn-hireflow">
+                            {% if edit_mode %}
+                                Update Job →
+                            {% else %}
+                                Publish Job →
+                            {% endif %}
+                        </button>
+
+                        <a href="{% url 'employer_dashboard' %}" class="btn btn-light">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="job-form-info-card">
+
+                <div class="job-form-info-icon">💼</div>
+
+                <h3>
+                    {% if edit_mode %}
+                        Improve Your Job Posting
+                    {% else %}
+                        Find Your Next Great Employee
+                    {% endif %}
+                </h3>
+
+                <p>
+                    A clear and detailed job posting helps candidates
+                    understand the role and decide whether to apply.
+                </p>
+
+                <hr>
+
+                <h6>What to Include</h6>
+
+                <ul>
+                    <li>A clear job title</li>
+                    <li>Detailed job description</li>
+                    <li>Required skills and qualifications</li>
+                    <li>Job type and location</li>
+                    <li>Salary range and deadline</li>
+                </ul>
+
+                <div class="job-form-tip">
+                    <strong>Helpful Tip</strong>
+                    <p class="mb-0">
+                        Write clear requirements and provide realistic
+                        salary information to attract suitable candidates.
+                    </p>
+                </div>
+
+            </aside>
+
+        </div>
+    </div>
+</section>
 
 {% endblock %}

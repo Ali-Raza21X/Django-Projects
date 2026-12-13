@@ -1,16 +1,107 @@
+
 {% extends "base.html" %}
-{% block title %}CD Page{% endblock %}
+
+{% block title %}Apply for {{ job.title }} | HireFlow{% endblock %}
+
 {% block content %}
 
-<h2>Apply for {{ job.title }}</h2>
+<section class="application-page">
+    <div class="container py-5">
 
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
+        <a href="{% url 'job_detail' job.id %}" class="back-to-jobs">
+            ← Back to Job Details
+        </a>
 
-    {{ form.as_p }}
+        <div class="application-layout">
 
-    <button type="submit">Submit Application</button>
-</form>
+            <!-- Application Form -->
+            <div class="application-form-card">
 
-<a href="{% url 'job_detail' job.id %}">Back to Job</a>
+                <div class="application-heading">
+                    <span class="dashboard-label">YOUR NEXT OPPORTUNITY</span>
+                    <h1>Submit Your Application</h1>
+                    <p>Complete the details below to apply for this position.</p>
+                </div>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="application-field">
+
+                            <label for="{{ field.id_for_label }}" class="form-label">
+                                {{ field.label }}
+                                {% if field.field.required %}
+                                    <span class="text-danger">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small class="field-help">{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+
+                        </div>
+                    {% endfor %}
+
+                    <div class="application-actions">
+                        <button type="submit" class="btn btn-hireflow">
+                            Submit Application →
+                        </button>
+
+                        <a href="{% url 'job_detail' job.id %}" class="btn btn-light">
+                            Cancel
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Job Summary -->
+            <aside class="application-job-card">
+
+                <div class="company-avatar company-avatar-large">
+                    {{ job.company.name|first|upper }}
+                </div>
+
+                <span class="job-type-badge">
+                    {{ job.get_job_type_display }}
+                </span>
+
+                <h3>{{ job.title }}</h3>
+                <h6>{{ job.company.name }}</h6>
+
+                <hr>
+
+                <div class="application-job-info">
+                    <p><strong>Location</strong><br>{{ job.location }}</p>
+                    <p><strong>Salary</strong><br>
+                        {{ job.salary_min|default:"Not specified" }} -
+                        {{ job.salary_max|default:"Not specified" }}
+                    </p>
+                    <p><strong>Deadline</strong><br>{{ job.deadline|date:"d M Y" }}</p>
+                </div>
+
+                <div class="application-reminder">
+                    <strong>Before submitting</strong>
+                    <p class="mb-0">Check that your resume is up to date and your application details are accurate.</p>
+                </div>
+
+            </aside>
+
+        </div>
+    </div>
+</section>
+
 {% endblock %}

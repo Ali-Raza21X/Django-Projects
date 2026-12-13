@@ -1,13 +1,109 @@
+
 {% extends "base.html" %}
-{% block title %}Company Page{% endblock %}
+
+{% block title %}Company Profile | HireFlow{% endblock %}
+
 {% block content %}
 
-<h2>Create Company Profile</h2>
+<section class="company-form-page">
+    <div class="container py-5">
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
+        <a href="{% url 'employer_dashboard' %}" class="back-to-jobs">
+            ← Back to Dashboard
+        </a>
 
-    <button type="submit">Save Company</button>
-</form>
+        <div class="company-form-layout">
+
+            <!-- Company Form -->
+            <div class="company-form-card">
+
+                <div class="company-form-heading">
+                    <span class="dashboard-label">EMPLOYER PORTAL</span>
+                    <h1>Create Company Profile</h1>
+                    <p>Introduce your company to potential candidates and build your employer presence.</p>
+                </div>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="company-form-field">
+
+                            <label for="{{ field.id_for_label }}" class="form-label">
+                                {{ field.label }}
+                                {% if field.field.required %}
+                                    <span class="text-danger">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small class="field-help">{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+
+                        </div>
+                    {% endfor %}
+
+                    <div class="company-form-actions">
+                        <button type="submit" class="btn btn-hireflow">
+                            Save Company Profile →
+                        </button>
+
+                        <a href="{% url 'employer_dashboard' %}" class="btn btn-light">
+                            Cancel
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Information Sidebar -->
+            <aside class="company-info-card">
+
+                <div class="company-info-icon">🏢</div>
+
+                <h3>Build Your Company Presence</h3>
+
+                <p>
+                    A complete company profile helps candidates understand
+                    your organization and the opportunities you offer.
+                </p>
+
+                <hr>
+
+                <h6>Profile Information</h6>
+
+                <ul>
+                    <li>Company name and identity</li>
+                    <li>Company description</li>
+                    <li>Website and location</li>
+                    <li>Company logo</li>
+                </ul>
+
+                <div class="company-info-reminder">
+                    <strong>Helpful Tip</strong>
+                    <p class="mb-0">
+                        Use accurate company details and a clear description
+                        to build trust with potential applicants.
+                    </p>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
 {% endblock %}

@@ -1,15 +1,116 @@
+
 {% extends "base.html" %}
-{% block title %}HireFlow - Register{% endblock %}
+
+{% block title %}Create Account | HireFlow{% endblock %}
+
 {% block content %}
- <h2>Create Your HireFlow Account</h2>
 
-    <form method="POST">
-        {% csrf_token %}
+<section class="auth-page">
+    <div class="container">
+        <div class="auth-layout">
 
-        {{ form.as_p }}
+            <!-- Registration Form -->
+            <div class="auth-form-card">
 
-        <button type="submit">Register</button>
-    </form>
+                <div class="auth-brand-icon">HF</div>
 
-    <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+                <span class="dashboard-label">JOIN HIREFLOW</span>
+
+                <h1>Create Your Account</h1>
+
+                <p class="auth-description">
+                    Register today and start your journey with HireFlow.
+                </p>
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="auth-field">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if field.field.required %}
+                                    <span class="text-danger">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <div class="auth-help-text">
+                                    {{ field.help_text|safe }}
+                                </div>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <small class="text-danger d-block mt-1">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-hireflow auth-submit">
+                        Create My Account →
+                    </button>
+                </form>
+
+                <div class="auth-switch">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login here</a>
+                </div>
+
+            </div>
+
+            <!-- Information Panel -->
+            <div class="auth-info-panel">
+
+                <div class="auth-info-content">
+
+                    <span class="auth-info-label">START YOUR JOURNEY</span>
+
+                    <h2>Your Next Opportunity Begins Here.</h2>
+
+                    <p>
+                        Whether you're looking for your next career opportunity
+                        or searching for talented people, HireFlow helps you
+                        move forward.
+                    </p>
+
+                    <div class="auth-feature">
+                        <span>✓</span>
+                        <div>
+                            <strong>Candidate Account</strong>
+                            <small>Explore jobs and manage your applications.</small>
+                        </div>
+                    </div>
+
+                    <div class="auth-feature">
+                        <span>✓</span>
+                        <div>
+                            <strong>Employer Account</strong>
+                            <small>Publish vacancies and discover talent.</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="auth-info-footer">
+                    HireFlow · Smart Recruitment Management
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
 {% endblock %}

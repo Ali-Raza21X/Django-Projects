@@ -1,0 +1,111 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Interviews | HireFlow{% endblock %}
+
+{% block content %}
+
+<section class="my-interviews-page">
+    <div class="container py-5">
+
+        <!-- Heading -->
+        <div class="interviews-heading">
+            <span class="dashboard-label">CANDIDATE PORTAL</span>
+            <h1>My Interviews</h1>
+            <p>Stay prepared and keep track of your scheduled interviews.</p>
+        </div>
+
+        <!-- Interview List -->
+        <div class="interviews-list">
+
+            {% for interview in interviews %}
+
+                <div class="interview-card">
+
+                    <div class="interview-card-header">
+                        <div class="interview-company-icon">
+                            {{ interview.application.job.company.name|first|upper }}
+                        </div>
+
+                        <div class="interview-title">
+                            <h3>{{ interview.application.job.title }}</h3>
+                            <h6>{{ interview.application.job.company.name }}</h6>
+                        </div>
+
+                        <span class="interview-type-badge">
+                            {{ interview.get_interview_type_display }}
+                        </span>
+                    </div>
+
+                    <hr>
+
+                    <div class="interview-information">
+
+                        <div class="interview-info-item">
+                            <span>📅 Interview Date</span>
+                            <strong>{{ interview.interview_date|date:"d M Y" }}</strong>
+                        </div>
+
+                        <div class="interview-info-item">
+                            <span>🕒 Interview Time</span>
+                            <strong>{{ interview.interview_date|date:"h:i A" }}</strong>
+                        </div>
+
+                        {% if interview.location %}
+                            <div class="interview-info-item">
+                                <span>📍 Location</span>
+                                <strong>{{ interview.location }}</strong>
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    {% if interview.notes %}
+                        <div class="interview-notes">
+                            <strong>Additional Instructions</strong>
+                            <p>{{ interview.notes|linebreaksbr }}</p>
+                        </div>
+                    {% endif %}
+
+                    <div class="interview-card-footer">
+
+                        {% if interview.meeting_link %}
+                            <a href="{{ interview.meeting_link }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-hireflow">
+                                Join Meeting →
+                            </a>
+                        {% elif interview.location %}
+                            <span class="interview-location-note">
+                                Please arrive at the interview location on time.
+                            </span>
+                        {% else %}
+                            <span class="interview-location-note">
+                                Check your interview details and instructions.
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="interviews-empty">
+                    <div class="empty-icon">📅</div>
+                    <h3>No Interviews Scheduled</h3>
+                    <p>You don't have any scheduled interviews yet. When an employer schedules one, it will appear here.</p>
+                    <a href="{% url 'job_list' %}" class="btn btn-hireflow">
+                        Explore Jobs →
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
